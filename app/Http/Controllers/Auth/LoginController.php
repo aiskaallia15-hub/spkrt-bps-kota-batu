@@ -40,7 +40,7 @@ class LoginController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.komoditas.index'));
+        return redirect()->route('admin.beranda');
     }
 
     public function logout(Request $request)

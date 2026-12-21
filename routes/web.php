@@ -18,7 +18,8 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 
 // Admin (butuh login)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::redirect('/', '/admin/komoditas');
+    Route::view('/', 'admin.beranda')->name('beranda');
+    Route::view('susenas', 'admin.susenas.index')->name('susenas.index');
     Route::resource('komoditas', KomoditasController::class)->except('show')
         ->parameters(['komoditas' => 'komoditas']);
 });

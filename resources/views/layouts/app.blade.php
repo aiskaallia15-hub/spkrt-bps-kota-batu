@@ -33,7 +33,7 @@
                 </span>
             </a>
             @unless (request()->routeIs('login'))
-            <a href="{{ auth()->check() ? route('admin.komoditas.index') : route('login') }}" @class([
+            <a href="{{ auth()->check() ? route('admin.beranda') : route('login') }}" @class([
                 'ml-3 shrink-0 rounded-xl px-3 py-2 text-sm font-semibold transition',
                 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20' => $overlay,
                 'text-brand-700 hover:bg-brand-50' => ! $overlay,
@@ -46,6 +46,7 @@
         @yield('content')
     </main>
 
+    @unless ($hideFooter ?? false)
     <footer class="relative overflow-hidden footer-bg text-white">
         <div class="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 text-center sm:flex-row sm:px-6 sm:text-left">
             <div class="flex flex-col items-center gap-3 sm:flex-row">
@@ -61,5 +62,6 @@
             <p class="text-sm text-brand-200">&copy; {{ date('Y') }} Badan Pusat Statistik Kota Batu</p>
         </div>
     </footer>
+    @endunless
 </body>
 </html>

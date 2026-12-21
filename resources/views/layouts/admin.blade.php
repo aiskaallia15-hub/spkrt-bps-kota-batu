@@ -6,34 +6,44 @@
 <body class="page-bg min-h-screen font-sans text-slate-800 antialiased">
     {{-- Logo BPS: letakkan file di public/images/logo-bps.(svg|png|webp) --}}
     @php($logo = collect(['logo-bps.svg', 'logo-bps.png', 'logo-bps.webp'])->first(fn ($f) => is_file(public_path('images/'.$f))))
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header class="sticky top-0 z-30 admin-bar text-white shadow-lg shadow-brand-900/20">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
             @if ($logo)
-                <a href="{{ route('admin.komoditas.index') }}" class="flex items-center gap-3">
-                    <img src="{{ asset('images/'.$logo) }}" alt="Logo BPS Kota Batu" class="size-10 shrink-0">
+                <a href="{{ route('admin.beranda') }}" class="flex items-center gap-3">
+                    <img src="{{ asset('images/'.$logo) }}" alt="Logo BPS Kota Batu" class="size-11 shrink-0 drop-shadow-[0_4px_10px_rgb(0_0_0/0.18)]">
+                    <span class="h-9 w-px shrink-0 bg-white/30"></span>
                     <span class="leading-tight">
-                        <span class="block text-base font-extrabold tracking-tight text-slate-900">Admin SPKRT</span>
-                        <span class="block text-xs font-medium text-slate-500">BPS Kota Batu</span>
+                        <span class="block text-base font-extrabold tracking-tight text-white">Admin SPKRT</span>
+                        <span class="block text-xs font-medium text-brand-100">BPS Kota Batu</span>
                     </span>
                 </a>
             @else
-                @include('partials.logo')
+                @include('partials.logo', ['terang' => true])
             @endif
+            {{-- Tiap halaman hanya menampilkan menunya sendiri; halaman pilihan tanpa menu --}}
+            @unless (request()->routeIs('admin.beranda'))
             <nav class="order-last flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto" aria-label="Menu admin">
-                <a href="{{ route('admin.komoditas.index') }}" @class(['nav-link whitespace-nowrap', 'nav-link-active' => request()->routeIs('admin.komoditas.*')])>Komoditas</a>
-                <a href="{{ route('konversi.index') }}" class="nav-link whitespace-nowrap" target="_blank">Halaman Konversi ↗</a>
+                <a href="{{ route('admin.beranda') }}" class="admin-nav">← Kembali</a>
+                @if (request()->routeIs('admin.komoditas.*'))
+                <a href="{{ route('admin.komoditas.index') }}" class="admin-nav admin-nav-aktif">Komoditas</a>
+                <a href="{{ route('konversi.index') }}" class="admin-nav" target="_blank">Halaman Konversi ↗</a>
+                @elseif (request()->routeIs('admin.susenas.*'))
+                <a href="{{ route('admin.susenas.index') }}" class="admin-nav admin-nav-aktif">Susenas</a>
+                @endif
             </nav>
+            @endunless
             <div class="ml-auto flex items-center gap-3">
-                <span class="hidden items-center gap-2.5 text-sm font-semibold text-slate-700 md:flex">
-                    <span class="grid size-9 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
+                <span class="hidden items-center gap-2.5 text-sm font-semibold text-white md:flex">
+                    <span class="grid size-9 place-items-center rounded-full bg-white text-sm font-bold text-brand-700" aria-hidden="true">{{ Str::upper(Str::substr(auth()->user()->name, 0, 1)) }}</span>
                     {{ auth()->user()->name }}
                 </span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="btn-secondary py-2">Keluar</button>
+                    <button class="btn bg-white/10 py-2 text-white ring-1 ring-white/25 hover:bg-white/20 focus:ring-white/40">Keluar</button>
                 </form>
             </div>
         </div>
+        <div class="h-1 bg-gradient-to-r from-brand-400 via-accent-300 to-accent-500"></div>
     </header>
 
     <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

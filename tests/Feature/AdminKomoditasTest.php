@@ -27,6 +27,8 @@ class AdminKomoditasTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Masuk Admin');
         $this->get('/login')->assertOk();
+        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin/susenas')->assertRedirect('/login');
         $this->get('/admin/komoditas/create')->assertRedirect('/login');
         $this->post('/admin/komoditas', $this->data())->assertRedirect('/login');
         $this->assertDatabaseCount('komoditas', 0);
@@ -39,11 +41,13 @@ class AdminKomoditasTest extends TestCase
         $this->post('/login', ['email' => $user->email, 'password' => 'salah'])->assertSessionHasErrors('email');
         $this->assertGuest();
 
-        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/admin/komoditas');
+        $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/admin');
         $this->assertAuthenticatedAs($user);
-        $this->get('/login')->assertRedirect('/admin/komoditas');
+        $this->get('/login')->assertRedirect('/admin');
         $this->get('/')->assertSee('Halaman Admin');
-        $this->get('/admin')->assertRedirect('/admin/komoditas');
+        $this->get('/admin')->assertOk()->assertSee('Buka Komoditas')->assertSee('Buka Susenas')->assertDontSee('Halaman Konversi');
+        $this->get('/admin/susenas')->assertOk()->assertSee('Kembali')->assertDontSee('Komoditas');
+        $this->get('/admin/komoditas')->assertOk()->assertSee('Kembali')->assertDontSee('Susenas');
         $this->get('/admin/riwayat')->assertNotFound();
 
         $this->post('/logout')->assertRedirect('/');

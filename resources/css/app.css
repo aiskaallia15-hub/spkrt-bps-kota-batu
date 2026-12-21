@@ -98,6 +98,15 @@
     .float-card, .animate-pop, .animate-fade, .needle { animation: none; }
 }
 
+/* ---------- Header admin ---------- */
+.admin-bar { background: linear-gradient(90deg, #152f53 0%, #234b83 60%, #34609e 100%); }
+@utility admin-nav {
+    @apply rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap text-brand-100 transition hover:bg-white/10 hover:text-white;
+}
+@utility admin-nav-aktif { @apply bg-white text-brand-700 hover:bg-white hover:text-brand-700; }
+
+.susenas-bg { background: linear-gradient(120deg, #c46610 0%, #e07b16 50%, #f6b766 100%); }
+
 /* ---------- Form admin ---------- */
 @utility nomor-langkah {
     @apply grid size-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-base font-extrabold text-white shadow-md shadow-brand-600/25;

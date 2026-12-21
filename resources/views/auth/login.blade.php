@@ -1,10 +1,8 @@
-@extends('layouts.app', ['title' => 'Masuk Admin', 'overlayHeader' => true])
+@extends('layouts.app', ['title' => 'Masuk Admin', 'overlayHeader' => true, 'hideFooter' => true])
 
 @section('content')
-<section class="hero relative flex min-h-[calc(100svh-8rem)] items-center overflow-hidden px-4 pt-28 pb-16 sm:pt-32">
-    @include('konversi._ilustrasi')
-
-    <div class="animate-pop relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl shadow-brand-900/40">
+<section class="hero relative flex min-h-screen items-center overflow-hidden px-4 pt-28 pb-16 sm:pt-32">
+    <div class="relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl shadow-brand-900/40">
         <div class="h-1.5 bg-gradient-to-r from-brand-600 via-brand-400 to-accent-500"></div>
         <div class="p-6 sm:p-9">
             <div class="text-center">
