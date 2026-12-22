@@ -1,7 +1,43 @@
 # Catatan lanjutan: halaman Susenas (LK)
 
 Status per 22 Desember 2026: **sedang dikerjakan, belum di-deploy.** Halaman Susenas di server
-masih kosong.
+masih kosong. Kerjakan di branch `fitur-susenas`; gabungkan ke `main` hanya setelah selesai dan
+dites, karena server membaca `main`.
+
+## Progres
+
+- [x] Struktur Excel dipelajari dan pembagian halaman disusun (lihat tabel di bawah).
+- [x] `app/Support/Susenas/Sel.php`: bantuan alamat sel (A1, rentang, huruf <-> indeks).
+- [x] `app/Support/Susenas/XlsxBaca.php`: baca nilai, rumus, warna isi, merge, dan dropdown
+  dari template. Baru lolos cek sintaks.
+- [x] `app/Support/Susenas/XlsxTulis.php`: isi sel, pasang rumus, hapus cache rumus, set
+  `fullCalcOnLoad`. Baru lolos cek sintaks.
+- [ ] `resources/susenas/halaman.php`: definisi halaman, sesuai tabel "Rencana pembagian halaman".
+- [ ] Perintah artisan `susenas:template {file}` di `app/Console/Commands`: menghasilkan
+  `resources/susenas/template.xlsx` (kosong) dan `resources/susenas/struktur.json`. Cek bahwa
+  di hasilnya tidak tersisa nama responden contoh.
+- [ ] Migrasi + model `SusenasRuta` (tabel `susenas_ruta`: id, nama_krt, nks, nus, data json,
+  user_id nullable, timestamps).
+- [ ] `Admin\SusenasController` + rute di grup `admin.susenas.*`, menggantikan
+  `Route::view('susenas', ...)` di `routes/web.php`:
+  - `index`: daftar rumah tangga + form tambah (nama KRT, NKS, NUS).
+  - `store`: buat rumah tangga baru, isi nilai bawaan dropdown dari struktur, lalu buka halaman 1.
+  - `edit {ruta} {halaman}`: tampilkan satu halaman isian.
+  - `update {ruta} {halaman}`: simpan; terima koma desimal; tombol nomor halaman ikut menyimpan
+    sebelum pindah.
+  - `unduh {ruta}`: buat xlsx dari template + data dengan `XlsxTulis`.
+  - `destroy`: hapus rumah tangga.
+- [ ] Tampilan `resources/views/admin/susenas/`:
+  - `index.blade.php`: daftar rumah tangga.
+  - `isi.blade.php`: deret nomor halaman 1, 2, 3, … berbentuk bulatan yang bisa digeser; tabel
+    isian dengan kolom label menempel di kiri dan judul kolom bergrup; peringatan bila ada
+    perubahan yang belum disimpan.
+  - Gaya tampilan mengikuti halaman Komoditas: header `layouts.admin`, banner `hero`, `btn-cta`.
+- [ ] Halaman makanan jadi per ART hanya tampil sebanyak jumlah ART (`INPUT_AWAL!C5`, maks. 12).
+- [ ] Tes fitur di `tests/Feature` (tambah, isi, simpan, unduh), lalu buka hasil unduhan di Excel
+  dan cocokkan dengan file contoh.
+- [ ] Deploy: merge ke `main`, lalu di server jalankan `git pull`, `composer install --no-dev`,
+  `npm ci && npm run build`, `php artisan migrate --force`, `php artisan optimize`.
 
 ## Tujuan
 
