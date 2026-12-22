@@ -23,3 +23,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /data/FOTO KOMODITAS EDIT-20261217T013827Z-1-001.zip
+# Data responden asli (LK Susenas): jangan masuk repo publik
+/data/*.xlsx
+!/data/Konversi Komoditas.xlsx
